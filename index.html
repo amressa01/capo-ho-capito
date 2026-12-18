@@ -1,0 +1,2388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#263238">
+<title>CAPO, HO CAPITO! — اسمع النطق</title>
+<meta name="description" content="مقاطع نطق كتاب CAPO, HO CAPITO! — كلمات وجمل عمال البناء بالإيطالية. اختر رقم المقطع المكتوب في الكتاب واسمع وكرّر.">
+<style>
+:root{
+  --ink:#263238; --muted:#546E7A; --cream:#FFF8EC; --paper:#FFFDF7;
+  --orange:#EF6C00; --orange-dark:#E65100; --red:#B71C1C;
+  --border:#FFE0B2; --soft:#FFF3E0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Sans",Arial,sans-serif;
+  line-height:1.55;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 48px}
+/* header */
+.top{background:var(--ink);color:#fff;border-bottom:6px solid var(--orange);
+  padding:26px 16px 20px;text-align:center}
+.top .book{font-size:clamp(28px,8vw,42px);font-weight:900;letter-spacing:.5px;line-height:1.15;margin:0}
+.top .book .capo{color:#FFCC80}
+.top .slogan{color:#FFCC80;font-weight:800;font-size:clamp(15px,4.4vw,19px);margin:6px 0 0}
+.top .how{color:#ECEFF1;font-size:clamp(14px,4vw,16.5px);margin:12px auto 0;max-width:560px}
+.top .how b{color:#fff;background:var(--orange-dark);border-radius:8px;padding:0 8px;white-space:nowrap}
+/* search */
+.searchbar{position:sticky;top:0;z-index:20;background:var(--cream);
+  padding:14px 0 10px}
+.searchbox{display:flex;align-items:center;gap:10px;background:#fff;
+  border:2.5px solid var(--orange);border-radius:16px;padding:6px 8px 6px 14px;
+  box-shadow:0 4px 14px rgba(38,50,56,.10)}
+.searchbox svg{width:26px;height:26px;flex:0 0 auto;stroke:var(--orange-dark);
+  fill:none;stroke-width:2.4;stroke-linecap:round}
+.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;
+  font:inherit;font-size:19px;font-weight:700;color:var(--ink);padding:8px 0}
+.searchbox input::placeholder{color:#90A4AE;font-weight:600}
+.clearbtn{flex:0 0 auto;border:0;background:var(--soft);color:var(--orange-dark);
+  font:inherit;font-weight:800;font-size:15px;border-radius:11px;
+  padding:9px 14px;cursor:pointer;display:none}
+.clearbtn.show{display:block}
+.searchmsg{display:none;margin:10px 2px 0;font-weight:800;color:var(--red);font-size:16px}
+.searchmsg.show{display:block}
+.hint{margin:8px 2px 0;color:var(--muted);font-size:14px;font-weight:600}
+/* units + tracks */
+.unit{margin-top:26px}
+.unit-head{display:flex;align-items:center;gap:13px;margin-bottom:12px}
+.unum{flex:0 0 auto;width:52px;height:52px;border-radius:14px;background:var(--uc);
+  color:#fff;font-size:26px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.unit-titles h2{margin:0;font-size:clamp(19px,5.4vw,24px);line-height:1.3}
+.unit-titles p{margin:1px 0 0;color:var(--muted);font-weight:800;font-size:16px}
+.track{background:var(--paper);border:2px solid var(--border);border-radius:18px;
+  padding:14px 16px 12px;margin-bottom:12px;scroll-margin-top:118px;
+  transition:border-color .2s, box-shadow .2s}
+.track.playing{border-color:var(--orange);box-shadow:0 6px 20px rgba(239,108,0,.20)}
+.track.found{border-color:var(--red);box-shadow:0 0 0 3px rgba(183,28,28,.18)}
+.track-top{display:flex;align-items:center;gap:12px}
+.badge{flex:0 0 auto;background:var(--ink);color:#FFCC80;border-radius:13px;
+  font-size:25px;font-weight:900;line-height:1;padding:11px 14px;min-width:82px;text-align:center}
+.track.playing .badge{background:var(--orange-dark);color:#fff}
+.track-title{flex:1;margin:0;font-size:19px;line-height:1.4}
+.dl{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:1px;
+  color:var(--orange-dark);text-decoration:none;font-weight:800;font-size:13px;
+  background:var(--soft);border-radius:12px;padding:7px 11px}
+.dl svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2.2;
+  stroke-linecap:round;stroke-linejoin:round}
+.dl:active{background:#FFE0B2}
+.player{display:flex;align-items:center;gap:14px;margin-top:12px}
+.play{flex:0 0 auto;width:66px;height:66px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 5px 14px rgba(239,108,0,.38)}
+.play:active{transform:scale(.96)}
+.play svg{width:32px;height:32px;fill:#fff}
+.play .ic-pause{display:none}
+.track.playing .play{background:var(--red);box-shadow:0 5px 14px rgba(183,28,28,.35)}
+.track.playing .play .ic-play{display:none}
+.track.playing .play .ic-pause{display:block}
+.seekwrap{flex:1;min-width:0}
+.seek{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;cursor:pointer;margin:0}
+.seek::-webkit-slider-runnable-track{height:10px;border-radius:5px;
+  background:linear-gradient(to right,var(--orange) var(--fill,0%),#FFE0B2 var(--fill,0%))}
+.seek::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;
+  background:var(--ink);border:3.5px solid #fff;box-shadow:0 2px 7px rgba(0,0,0,.3);margin-top:-8px}
+.seek::-moz-range-track{height:10px;border-radius:5px;background:#FFE0B2}
+.seek::-moz-range-progress{height:10px;border-radius:5px;background:var(--orange)}
+.seek::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);
+  border:3.5px solid #fff;box-shadow:0 2px 7px rgba(0,0,0,.3)}
+.times{display:flex;justify-content:space-between;color:var(--muted);
+  font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:-3px}
+.times .cur{color:var(--orange-dark)}
+.speeds{display:flex;align-items:center;gap:8px;margin-top:6px}
+.speeds-label{color:var(--muted);font-weight:800;font-size:14.5px}
+.speed{border:2px solid var(--border);background:#fff;color:var(--ink);font:inherit;
+  font-weight:800;font-size:15px;border-radius:999px;padding:5px 16px;cursor:pointer;min-height:38px}
+.speed.active{background:var(--ink);border-color:var(--ink);color:#FFCC80}
+audio{display:none}
+footer{text-align:center;color:var(--muted);font-weight:700;margin-top:36px;font-size:15px}
+footer .big{color:var(--orange-dark);font-size:18px;font-weight:900}
+@media (max-width:420px){
+  .badge{font-size:22px;min-width:72px;padding:10px 10px}
+  .track-title{font-size:17.5px}
+  .play{width:60px;height:60px}
+}
+</style>
+<noscript><style>audio{display:block;width:100%;margin-top:10px}.play,.seekwrap,.speeds,.searchbar{display:none}</style></noscript>
+</head>
+<body>
+<header class="top">
+  <h1 class="book" dir="ltr"><span class="capo">CAPO,</span> HO CAPITO!</h1>
+  <p class="slogan">كلمات وجمل عمال البناء بالصور والنطق بالعربية</p>
+  <p class="how">اسمع النطق بصوت إيطالي: اختر رقم المقطع المكتوب في الكتاب،
+    مثل <b dir="ltr">4.1</b>، واضغط زر التشغيل الكبير، واسمع وكرّر بصوت عالٍ.</p>
+</header>
+<div class="wrap">
+  <div class="searchbar">
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="search" type="search" inputmode="decimal" autocomplete="off"
+             placeholder="ابحث برقم المقطع… مثال: 4.1" aria-label="ابحث برقم المقطع">
+      <button type="button" class="clearbtn" id="clear">مسح</button>
+    </div>
+    <p class="searchmsg" id="searchmsg">لا يوجد مقطع بهذا الرقم. جرّب رقماً مثل 4.1</p>
+    <p class="hint">الأرقام من 1.1 إلى 14.5 — كل وحدة فيها خمسة مقاطع.</p>
+  </div>
+  <main id="units">
+    <section class="unit" id="unit-1" style="--uc:#E67E22">
+      <header class="unit-head">
+        <div class="unum">1</div>
+        <div class="unit-titles">
+          <h2><span dir="ltr" lang="it">Primo giorno in cantiere</span></h2>
+          <p>أول يوم في الموقع</p>
+        </div>
+      </header>
+      <article class="track" id="track-1-1" data-num="1.1">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">1.1</div>
+          <h3 class="track-title">كلمات الوحدة</h3>
+          <a class="dl" href="audio/01-1.mp3" download aria-label="تنزيل المقطع 1.1" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 1.1: كلمات الوحدة">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 1.1">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/01-1.mp3"></audio>
+      </article>
+      <article class="track" id="track-1-2" data-num="1.2">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">1.2</div>
+          <h3 class="track-title">جمل مفتاحية ومواقف</h3>
+          <a class="dl" href="audio/01-2.mp3" download aria-label="تنزيل المقطع 1.2" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 1.2: جمل مفتاحية ومواقف">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 1.2">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/01-2.mp3"></audio>
+      </article>
+      <article class="track" id="track-1-3" data-num="1.3">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">1.3</div>
+          <h3 class="track-title">الكابو يقول وأنت ترد</h3>
+          <a class="dl" href="audio/01-3.mp3" download aria-label="تنزيل المقطع 1.3" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 1.3: الكابو يقول وأنت ترد">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 1.3">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/01-3.mp3"></audio>
+      </article>
+      <article class="track" id="track-1-4" data-num="1.4">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">1.4</div>
+          <h3 class="track-title">الحوار</h3>
+          <a class="dl" href="audio/01-4.mp3" download aria-label="تنزيل المقطع 1.4" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 1.4: الحوار">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 1.4">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/01-4.mp3"></audio>
+      </article>
+      <article class="track" id="track-1-5" data-num="1.5">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">1.5</div>
+          <h3 class="track-title">علامات وقولها للكابو</h3>
+          <a class="dl" href="audio/01-5.mp3" download aria-label="تنزيل المقطع 1.5" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 1.5: علامات وقولها للكابو">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 1.5">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/01-5.mp3"></audio>
+      </article>
+    </section>
+    <section class="unit" id="unit-2" style="--uc:#D32F2F">
+      <header class="unit-head">
+        <div class="unum">2</div>
+        <div class="unit-titles">
+          <h2><span dir="ltr" lang="it">Sicurezza prima di tutto</span></h2>
+          <p>السلامة أولاً</p>
+        </div>
+      </header>
+      <article class="track" id="track-2-1" data-num="2.1">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">2.1</div>
+          <h3 class="track-title">كلمات الوحدة</h3>
+          <a class="dl" href="audio/02-1.mp3" download aria-label="تنزيل المقطع 2.1" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 2.1: كلمات الوحدة">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 2.1">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/02-1.mp3"></audio>
+      </article>
+      <article class="track" id="track-2-2" data-num="2.2">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">2.2</div>
+          <h3 class="track-title">جمل مفتاحية ومواقف</h3>
+          <a class="dl" href="audio/02-2.mp3" download aria-label="تنزيل المقطع 2.2" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 2.2: جمل مفتاحية ومواقف">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 2.2">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/02-2.mp3"></audio>
+      </article>
+      <article class="track" id="track-2-3" data-num="2.3">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">2.3</div>
+          <h3 class="track-title">الكابو يقول وأنت ترد</h3>
+          <a class="dl" href="audio/02-3.mp3" download aria-label="تنزيل المقطع 2.3" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 2.3: الكابو يقول وأنت ترد">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 2.3">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/02-3.mp3"></audio>
+      </article>
+      <article class="track" id="track-2-4" data-num="2.4">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">2.4</div>
+          <h3 class="track-title">الحوار</h3>
+          <a class="dl" href="audio/02-4.mp3" download aria-label="تنزيل المقطع 2.4" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 2.4: الحوار">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 2.4">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/02-4.mp3"></audio>
+      </article>
+      <article class="track" id="track-2-5" data-num="2.5">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">2.5</div>
+          <h3 class="track-title">علامات وقولها للكابو</h3>
+          <a class="dl" href="audio/02-5.mp3" download aria-label="تنزيل المقطع 2.5" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 2.5: علامات وقولها للكابو">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 2.5">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/02-5.mp3"></audio>
+      </article>
+    </section>
+    <section class="unit" id="unit-3" style="--uc:#1565C0">
+      <header class="unit-head">
+        <div class="unum">3</div>
+        <div class="unit-titles">
+          <h2><span dir="ltr" lang="it">Chi fa che cosa</span></h2>
+          <p>مين بيشتغل إيه</p>
+        </div>
+      </header>
+      <article class="track" id="track-3-1" data-num="3.1">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">3.1</div>
+          <h3 class="track-title">كلمات الوحدة</h3>
+          <a class="dl" href="audio/03-1.mp3" download aria-label="تنزيل المقطع 3.1" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 3.1: كلمات الوحدة">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 3.1">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/03-1.mp3"></audio>
+      </article>
+      <article class="track" id="track-3-2" data-num="3.2">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">3.2</div>
+          <h3 class="track-title">جمل مفتاحية ومواقف</h3>
+          <a class="dl" href="audio/03-2.mp3" download aria-label="تنزيل المقطع 3.2" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 3.2: جمل مفتاحية ومواقف">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 3.2">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/03-2.mp3"></audio>
+      </article>
+      <article class="track" id="track-3-3" data-num="3.3">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">3.3</div>
+          <h3 class="track-title">الكابو يقول وأنت ترد</h3>
+          <a class="dl" href="audio/03-3.mp3" download aria-label="تنزيل المقطع 3.3" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 3.3: الكابو يقول وأنت ترد">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 3.3">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/03-3.mp3"></audio>
+      </article>
+      <article class="track" id="track-3-4" data-num="3.4">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">3.4</div>
+          <h3 class="track-title">الحوار</h3>
+          <a class="dl" href="audio/03-4.mp3" download aria-label="تنزيل المقطع 3.4" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 3.4: الحوار">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 3.4">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/03-4.mp3"></audio>
+      </article>
+      <article class="track" id="track-3-5" data-num="3.5">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">3.5</div>
+          <h3 class="track-title">علامات وقولها للكابو</h3>
+          <a class="dl" href="audio/03-5.mp3" download aria-label="تنزيل المقطع 3.5" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 3.5: علامات وقولها للكابو">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 3.5">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/03-5.mp3"></audio>
+      </article>
+    </section>
+    <section class="unit" id="unit-4" style="--uc:#6A1B9A">
+      <header class="unit-head">
+        <div class="unum">4</div>
+        <div class="unit-titles">
+          <h2><span dir="ltr" lang="it">Gli attrezzi</span></h2>
+          <p>العدد اليدوية</p>
+        </div>
+      </header>
+      <article class="track" id="track-4-1" data-num="4.1">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">4.1</div>
+          <h3 class="track-title">كلمات الوحدة</h3>
+          <a class="dl" href="audio/04-1.mp3" download aria-label="تنزيل المقطع 4.1" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 4.1: كلمات الوحدة">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 4.1">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/04-1.mp3"></audio>
+      </article>
+      <article class="track" id="track-4-2" data-num="4.2">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">4.2</div>
+          <h3 class="track-title">جمل مفتاحية ومواقف</h3>
+          <a class="dl" href="audio/04-2.mp3" download aria-label="تنزيل المقطع 4.2" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 4.2: جمل مفتاحية ومواقف">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 4.2">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/04-2.mp3"></audio>
+      </article>
+      <article class="track" id="track-4-3" data-num="4.3">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">4.3</div>
+          <h3 class="track-title">الكابو يقول وأنت ترد</h3>
+          <a class="dl" href="audio/04-3.mp3" download aria-label="تنزيل المقطع 4.3" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 4.3: الكابو يقول وأنت ترد">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 4.3">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/04-3.mp3"></audio>
+      </article>
+      <article class="track" id="track-4-4" data-num="4.4">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">4.4</div>
+          <h3 class="track-title">الحوار</h3>
+          <a class="dl" href="audio/04-4.mp3" download aria-label="تنزيل المقطع 4.4" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 4.4: الحوار">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 4.4">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/04-4.mp3"></audio>
+      </article>
+      <article class="track" id="track-4-5" data-num="4.5">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">4.5</div>
+          <h3 class="track-title">علامات وقولها للكابو</h3>
+          <a class="dl" href="audio/04-5.mp3" download aria-label="تنزيل المقطع 4.5" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 4.5: علامات وقولها للكابو">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 4.5">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/04-5.mp3"></audio>
+      </article>
+    </section>
+    <section class="unit" id="unit-5" style="--uc:#00838F">
+      <header class="unit-head">
+        <div class="unum">5</div>
+        <div class="unit-titles">
+          <h2><span dir="ltr" lang="it">Macchine e ponteggi</span></h2>
+          <p>المعدات والسقالات</p>
+        </div>
+      </header>
+      <article class="track" id="track-5-1" data-num="5.1">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">5.1</div>
+          <h3 class="track-title">كلمات الوحدة</h3>
+          <a class="dl" href="audio/05-1.mp3" download aria-label="تنزيل المقطع 5.1" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 5.1: كلمات الوحدة">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 5.1">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/05-1.mp3"></audio>
+      </article>
+      <article class="track" id="track-5-2" data-num="5.2">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">5.2</div>
+          <h3 class="track-title">جمل مفتاحية ومواقف</h3>
+          <a class="dl" href="audio/05-2.mp3" download aria-label="تنزيل المقطع 5.2" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 5.2: جمل مفتاحية ومواقف">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 5.2">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/05-2.mp3"></audio>
+      </article>
+      <article class="track" id="track-5-3" data-num="5.3">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">5.3</div>
+          <h3 class="track-title">الكابو يقول وأنت ترد</h3>
+          <a class="dl" href="audio/05-3.mp3" download aria-label="تنزيل المقطع 5.3" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 5.3: الكابو يقول وأنت ترد">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 5.3">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/05-3.mp3"></audio>
+      </article>
+      <article class="track" id="track-5-4" data-num="5.4">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">5.4</div>
+          <h3 class="track-title">الحوار</h3>
+          <a class="dl" href="audio/05-4.mp3" download aria-label="تنزيل المقطع 5.4" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 5.4: الحوار">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 5.4">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/05-4.mp3"></audio>
+      </article>
+      <article class="track" id="track-5-5" data-num="5.5">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">5.5</div>
+          <h3 class="track-title">علامات وقولها للكابو</h3>
+          <a class="dl" href="audio/05-5.mp3" download aria-label="تنزيل المقطع 5.5" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 5.5: علامات وقولها للكابو">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 5.5">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/05-5.mp3"></audio>
+      </article>
+    </section>
+    <section class="unit" id="unit-6" style="--uc:#4E342E">
+      <header class="unit-head">
+        <div class="unum">6</div>
+        <div class="unit-titles">
+          <h2><span dir="ltr" lang="it">I materiali</span></h2>
+          <p>مواد البناء</p>
+        </div>
+      </header>
+      <article class="track" id="track-6-1" data-num="6.1">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">6.1</div>
+          <h3 class="track-title">كلمات الوحدة</h3>
+          <a class="dl" href="audio/06-1.mp3" download aria-label="تنزيل المقطع 6.1" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 6.1: كلمات الوحدة">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 6.1">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/06-1.mp3"></audio>
+      </article>
+      <article class="track" id="track-6-2" data-num="6.2">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">6.2</div>
+          <h3 class="track-title">جمل مفتاحية ومواقف</h3>
+          <a class="dl" href="audio/06-2.mp3" download aria-label="تنزيل المقطع 6.2" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 6.2: جمل مفتاحية ومواقف">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 6.2">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/06-2.mp3"></audio>
+      </article>
+      <article class="track" id="track-6-3" data-num="6.3">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">6.3</div>
+          <h3 class="track-title">الكابو يقول وأنت ترد</h3>
+          <a class="dl" href="audio/06-3.mp3" download aria-label="تنزيل المقطع 6.3" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 6.3: الكابو يقول وأنت ترد">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 6.3">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/06-3.mp3"></audio>
+      </article>
+      <article class="track" id="track-6-4" data-num="6.4">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">6.4</div>
+          <h3 class="track-title">الحوار</h3>
+          <a class="dl" href="audio/06-4.mp3" download aria-label="تنزيل المقطع 6.4" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 6.4: الحوار">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 6.4">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/06-4.mp3"></audio>
+      </article>
+      <article class="track" id="track-6-5" data-num="6.5">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">6.5</div>
+          <h3 class="track-title">علامات وقولها للكابو</h3>
+          <a class="dl" href="audio/06-5.mp3" download aria-label="تنزيل المقطع 6.5" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 6.5: علامات وقولها للكابو">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 6.5">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/06-5.mp3"></audio>
+      </article>
+    </section>
+    <section class="unit" id="unit-7" style="--uc:#2E7D32">
+      <header class="unit-head">
+        <div class="unum">7</div>
+        <div class="unit-titles">
+          <h2><span dir="ltr" lang="it">Misure, numeri e colori</span></h2>
+          <p>القياس والأرقام والألوان</p>
+        </div>
+      </header>
+      <article class="track" id="track-7-1" data-num="7.1">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">7.1</div>
+          <h3 class="track-title">كلمات الوحدة</h3>
+          <a class="dl" href="audio/07-1.mp3" download aria-label="تنزيل المقطع 7.1" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 7.1: كلمات الوحدة">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 7.1">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/07-1.mp3"></audio>
+      </article>
+      <article class="track" id="track-7-2" data-num="7.2">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">7.2</div>
+          <h3 class="track-title">جمل مفتاحية ومواقف</h3>
+          <a class="dl" href="audio/07-2.mp3" download aria-label="تنزيل المقطع 7.2" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 7.2: جمل مفتاحية ومواقف">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 7.2">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/07-2.mp3"></audio>
+      </article>
+      <article class="track" id="track-7-3" data-num="7.3">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">7.3</div>
+          <h3 class="track-title">الكابو يقول وأنت ترد</h3>
+          <a class="dl" href="audio/07-3.mp3" download aria-label="تنزيل المقطع 7.3" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 7.3: الكابو يقول وأنت ترد">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 7.3">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/07-3.mp3"></audio>
+      </article>
+      <article class="track" id="track-7-4" data-num="7.4">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">7.4</div>
+          <h3 class="track-title">الحوار</h3>
+          <a class="dl" href="audio/07-4.mp3" download aria-label="تنزيل المقطع 7.4" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 7.4: الحوار">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 7.4">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/07-4.mp3"></audio>
+      </article>
+      <article class="track" id="track-7-5" data-num="7.5">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">7.5</div>
+          <h3 class="track-title">علامات وقولها للكابو</h3>
+          <a class="dl" href="audio/07-5.mp3" download aria-label="تنزيل المقطع 7.5" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 7.5: علامات وقولها للكابو">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 7.5">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/07-5.mp3"></audio>
+      </article>
+    </section>
+    <section class="unit" id="unit-8" style="--uc:#C62828">
+      <header class="unit-head">
+        <div class="unum">8</div>
+        <div class="unit-titles">
+          <h2><span dir="ltr" lang="it">Gli ordini di lavoro</span></h2>
+          <p>أوامر الشغل</p>
+        </div>
+      </header>
+      <article class="track" id="track-8-1" data-num="8.1">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">8.1</div>
+          <h3 class="track-title">كلمات الوحدة</h3>
+          <a class="dl" href="audio/08-1.mp3" download aria-label="تنزيل المقطع 8.1" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 8.1: كلمات الوحدة">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 8.1">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/08-1.mp3"></audio>
+      </article>
+      <article class="track" id="track-8-2" data-num="8.2">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">8.2</div>
+          <h3 class="track-title">جمل مفتاحية ومواقف</h3>
+          <a class="dl" href="audio/08-2.mp3" download aria-label="تنزيل المقطع 8.2" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 8.2: جمل مفتاحية ومواقف">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 8.2">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/08-2.mp3"></audio>
+      </article>
+      <article class="track" id="track-8-3" data-num="8.3">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">8.3</div>
+          <h3 class="track-title">الكابو يقول وأنت ترد</h3>
+          <a class="dl" href="audio/08-3.mp3" download aria-label="تنزيل المقطع 8.3" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 8.3: الكابو يقول وأنت ترد">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 8.3">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/08-3.mp3"></audio>
+      </article>
+      <article class="track" id="track-8-4" data-num="8.4">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">8.4</div>
+          <h3 class="track-title">الحوار</h3>
+          <a class="dl" href="audio/08-4.mp3" download aria-label="تنزيل المقطع 8.4" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 8.4: الحوار">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 8.4">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/08-4.mp3"></audio>
+      </article>
+      <article class="track" id="track-8-5" data-num="8.5">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">8.5</div>
+          <h3 class="track-title">علامات وقولها للكابو</h3>
+          <a class="dl" href="audio/08-5.mp3" download aria-label="تنزيل المقطع 8.5" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 8.5: علامات وقولها للكابو">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 8.5">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/08-5.mp3"></audio>
+      </article>
+    </section>
+    <section class="unit" id="unit-9" style="--uc:#37474F">
+      <header class="unit-head">
+        <div class="unum">9</div>
+        <div class="unit-titles">
+          <h2><span dir="ltr" lang="it">Fondazioni e getto</span></h2>
+          <p>الأساسات والصبّة</p>
+        </div>
+      </header>
+      <article class="track" id="track-9-1" data-num="9.1">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">9.1</div>
+          <h3 class="track-title">كلمات الوحدة</h3>
+          <a class="dl" href="audio/09-1.mp3" download aria-label="تنزيل المقطع 9.1" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 9.1: كلمات الوحدة">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 9.1">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/09-1.mp3"></audio>
+      </article>
+      <article class="track" id="track-9-2" data-num="9.2">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">9.2</div>
+          <h3 class="track-title">جمل مفتاحية ومواقف</h3>
+          <a class="dl" href="audio/09-2.mp3" download aria-label="تنزيل المقطع 9.2" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 9.2: جمل مفتاحية ومواقف">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 9.2">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/09-2.mp3"></audio>
+      </article>
+      <article class="track" id="track-9-3" data-num="9.3">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">9.3</div>
+          <h3 class="track-title">الكابو يقول وأنت ترد</h3>
+          <a class="dl" href="audio/09-3.mp3" download aria-label="تنزيل المقطع 9.3" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 9.3: الكابو يقول وأنت ترد">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 9.3">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/09-3.mp3"></audio>
+      </article>
+      <article class="track" id="track-9-4" data-num="9.4">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">9.4</div>
+          <h3 class="track-title">الحوار</h3>
+          <a class="dl" href="audio/09-4.mp3" download aria-label="تنزيل المقطع 9.4" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 9.4: الحوار">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 9.4">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/09-4.mp3"></audio>
+      </article>
+      <article class="track" id="track-9-5" data-num="9.5">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">9.5</div>
+          <h3 class="track-title">علامات وقولها للكابو</h3>
+          <a class="dl" href="audio/09-5.mp3" download aria-label="تنزيل المقطع 9.5" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 9.5: علامات وقولها للكابو">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 9.5">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/09-5.mp3"></audio>
+      </article>
+    </section>
+    <section class="unit" id="unit-10" style="--uc:#AD1457">
+      <header class="unit-head">
+        <div class="unum">10</div>
+        <div class="unit-titles">
+          <h2><span dir="ltr" lang="it">Muri, intonaco e pittura</span></h2>
+          <p>الحوائط والمحارة والدهان</p>
+        </div>
+      </header>
+      <article class="track" id="track-10-1" data-num="10.1">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">10.1</div>
+          <h3 class="track-title">كلمات الوحدة</h3>
+          <a class="dl" href="audio/10-1.mp3" download aria-label="تنزيل المقطع 10.1" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 10.1: كلمات الوحدة">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 10.1">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/10-1.mp3"></audio>
+      </article>
+      <article class="track" id="track-10-2" data-num="10.2">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">10.2</div>
+          <h3 class="track-title">جمل مفتاحية ومواقف</h3>
+          <a class="dl" href="audio/10-2.mp3" download aria-label="تنزيل المقطع 10.2" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 10.2: جمل مفتاحية ومواقف">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 10.2">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/10-2.mp3"></audio>
+      </article>
+      <article class="track" id="track-10-3" data-num="10.3">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">10.3</div>
+          <h3 class="track-title">الكابو يقول وأنت ترد</h3>
+          <a class="dl" href="audio/10-3.mp3" download aria-label="تنزيل المقطع 10.3" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 10.3: الكابو يقول وأنت ترد">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 10.3">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/10-3.mp3"></audio>
+      </article>
+      <article class="track" id="track-10-4" data-num="10.4">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">10.4</div>
+          <h3 class="track-title">الحوار</h3>
+          <a class="dl" href="audio/10-4.mp3" download aria-label="تنزيل المقطع 10.4" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 10.4: الحوار">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 10.4">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/10-4.mp3"></audio>
+      </article>
+      <article class="track" id="track-10-5" data-num="10.5">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">10.5</div>
+          <h3 class="track-title">علامات وقولها للكابو</h3>
+          <a class="dl" href="audio/10-5.mp3" download aria-label="تنزيل المقطع 10.5" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 10.5: علامات وقولها للكابو">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 10.5">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/10-5.mp3"></audio>
+      </article>
+    </section>
+    <section class="unit" id="unit-11" style="--uc:#0277BD">
+      <header class="unit-head">
+        <div class="unum">11</div>
+        <div class="unit-titles">
+          <h2><span dir="ltr" lang="it">Impianti e piastrelle</span></h2>
+          <p>السباكة والكهرباء والبلاط</p>
+        </div>
+      </header>
+      <article class="track" id="track-11-1" data-num="11.1">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">11.1</div>
+          <h3 class="track-title">كلمات الوحدة</h3>
+          <a class="dl" href="audio/11-1.mp3" download aria-label="تنزيل المقطع 11.1" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 11.1: كلمات الوحدة">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 11.1">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/11-1.mp3"></audio>
+      </article>
+      <article class="track" id="track-11-2" data-num="11.2">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">11.2</div>
+          <h3 class="track-title">جمل مفتاحية ومواقف</h3>
+          <a class="dl" href="audio/11-2.mp3" download aria-label="تنزيل المقطع 11.2" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 11.2: جمل مفتاحية ومواقف">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 11.2">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/11-2.mp3"></audio>
+      </article>
+      <article class="track" id="track-11-3" data-num="11.3">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">11.3</div>
+          <h3 class="track-title">الكابو يقول وأنت ترد</h3>
+          <a class="dl" href="audio/11-3.mp3" download aria-label="تنزيل المقطع 11.3" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 11.3: الكابو يقول وأنت ترد">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 11.3">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/11-3.mp3"></audio>
+      </article>
+      <article class="track" id="track-11-4" data-num="11.4">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">11.4</div>
+          <h3 class="track-title">الحوار</h3>
+          <a class="dl" href="audio/11-4.mp3" download aria-label="تنزيل المقطع 11.4" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 11.4: الحوار">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 11.4">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/11-4.mp3"></audio>
+      </article>
+      <article class="track" id="track-11-5" data-num="11.5">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">11.5</div>
+          <h3 class="track-title">علامات وقولها للكابو</h3>
+          <a class="dl" href="audio/11-5.mp3" download aria-label="تنزيل المقطع 11.5" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 11.5: علامات وقولها للكابو">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 11.5">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/11-5.mp3"></audio>
+      </article>
+    </section>
+    <section class="unit" id="unit-12" style="--uc:#4527A0">
+      <header class="unit-head">
+        <div class="unum">12</div>
+        <div class="unit-titles">
+          <h2><span dir="ltr" lang="it">Tempo, lavoro e paga</span></h2>
+          <p>الوقت والشغل والفلوس</p>
+        </div>
+      </header>
+      <article class="track" id="track-12-1" data-num="12.1">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">12.1</div>
+          <h3 class="track-title">كلمات الوحدة</h3>
+          <a class="dl" href="audio/12-1.mp3" download aria-label="تنزيل المقطع 12.1" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 12.1: كلمات الوحدة">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 12.1">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/12-1.mp3"></audio>
+      </article>
+      <article class="track" id="track-12-2" data-num="12.2">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">12.2</div>
+          <h3 class="track-title">جمل مفتاحية ومواقف</h3>
+          <a class="dl" href="audio/12-2.mp3" download aria-label="تنزيل المقطع 12.2" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 12.2: جمل مفتاحية ومواقف">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 12.2">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/12-2.mp3"></audio>
+      </article>
+      <article class="track" id="track-12-3" data-num="12.3">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">12.3</div>
+          <h3 class="track-title">الكابو يقول وأنت ترد</h3>
+          <a class="dl" href="audio/12-3.mp3" download aria-label="تنزيل المقطع 12.3" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 12.3: الكابو يقول وأنت ترد">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 12.3">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/12-3.mp3"></audio>
+      </article>
+      <article class="track" id="track-12-4" data-num="12.4">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">12.4</div>
+          <h3 class="track-title">الحوار</h3>
+          <a class="dl" href="audio/12-4.mp3" download aria-label="تنزيل المقطع 12.4" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 12.4: الحوار">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 12.4">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/12-4.mp3"></audio>
+      </article>
+      <article class="track" id="track-12-5" data-num="12.5">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">12.5</div>
+          <h3 class="track-title">علامات وقولها للكابو</h3>
+          <a class="dl" href="audio/12-5.mp3" download aria-label="تنزيل المقطع 12.5" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 12.5: علامات وقولها للكابو">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 12.5">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/12-5.mp3"></audio>
+      </article>
+    </section>
+    <section class="unit" id="unit-13" style="--uc:#B71C1C">
+      <header class="unit-head">
+        <div class="unum">13</div>
+        <div class="unit-titles">
+          <h2><span dir="ltr" lang="it">Il corpo e l&#x27;emergenza</span></h2>
+          <p>جسمي بيوجعني والطوارئ</p>
+        </div>
+      </header>
+      <article class="track" id="track-13-1" data-num="13.1">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">13.1</div>
+          <h3 class="track-title">كلمات الوحدة</h3>
+          <a class="dl" href="audio/13-1.mp3" download aria-label="تنزيل المقطع 13.1" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 13.1: كلمات الوحدة">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 13.1">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/13-1.mp3"></audio>
+      </article>
+      <article class="track" id="track-13-2" data-num="13.2">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">13.2</div>
+          <h3 class="track-title">جمل مفتاحية ومواقف</h3>
+          <a class="dl" href="audio/13-2.mp3" download aria-label="تنزيل المقطع 13.2" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 13.2: جمل مفتاحية ومواقف">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 13.2">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/13-2.mp3"></audio>
+      </article>
+      <article class="track" id="track-13-3" data-num="13.3">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">13.3</div>
+          <h3 class="track-title">الكابو يقول وأنت ترد</h3>
+          <a class="dl" href="audio/13-3.mp3" download aria-label="تنزيل المقطع 13.3" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 13.3: الكابو يقول وأنت ترد">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 13.3">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/13-3.mp3"></audio>
+      </article>
+      <article class="track" id="track-13-4" data-num="13.4">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">13.4</div>
+          <h3 class="track-title">الحوار</h3>
+          <a class="dl" href="audio/13-4.mp3" download aria-label="تنزيل المقطع 13.4" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 13.4: الحوار">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 13.4">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/13-4.mp3"></audio>
+      </article>
+      <article class="track" id="track-13-5" data-num="13.5">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">13.5</div>
+          <h3 class="track-title">علامات وقولها للكابو</h3>
+          <a class="dl" href="audio/13-5.mp3" download aria-label="تنزيل المقطع 13.5" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 13.5: علامات وقولها للكابو">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 13.5">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/13-5.mp3"></audio>
+      </article>
+    </section>
+    <section class="unit" id="unit-14" style="--uc:#00695C">
+      <header class="unit-head">
+        <div class="unum">14</div>
+        <div class="unit-titles">
+          <h2><span dir="ltr" lang="it">Fuori dal cantiere</span></h2>
+          <p>برّه الموقع</p>
+        </div>
+      </header>
+      <article class="track" id="track-14-1" data-num="14.1">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">14.1</div>
+          <h3 class="track-title">كلمات الوحدة</h3>
+          <a class="dl" href="audio/14-1.mp3" download aria-label="تنزيل المقطع 14.1" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 14.1: كلمات الوحدة">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 14.1">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/14-1.mp3"></audio>
+      </article>
+      <article class="track" id="track-14-2" data-num="14.2">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">14.2</div>
+          <h3 class="track-title">جمل مفتاحية ومواقف</h3>
+          <a class="dl" href="audio/14-2.mp3" download aria-label="تنزيل المقطع 14.2" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 14.2: جمل مفتاحية ومواقف">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 14.2">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/14-2.mp3"></audio>
+      </article>
+      <article class="track" id="track-14-3" data-num="14.3">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">14.3</div>
+          <h3 class="track-title">الكابو يقول وأنت ترد</h3>
+          <a class="dl" href="audio/14-3.mp3" download aria-label="تنزيل المقطع 14.3" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 14.3: الكابو يقول وأنت ترد">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 14.3">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/14-3.mp3"></audio>
+      </article>
+      <article class="track" id="track-14-4" data-num="14.4">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">14.4</div>
+          <h3 class="track-title">الحوار</h3>
+          <a class="dl" href="audio/14-4.mp3" download aria-label="تنزيل المقطع 14.4" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 14.4: الحوار">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 14.4">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/14-4.mp3"></audio>
+      </article>
+      <article class="track" id="track-14-5" data-num="14.5">
+        <div class="track-top">
+          <div class="badge" dir="ltr" aria-hidden="true">14.5</div>
+          <h3 class="track-title">علامات وقولها للكابو</h3>
+          <a class="dl" href="audio/14-5.mp3" download aria-label="تنزيل المقطع 14.5" title="تنزيل المقطع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
+            <span>تنزيل</span>
+          </a>
+        </div>
+        <div class="player">
+          <button type="button" class="play" aria-label="تشغيل المقطع 14.5: علامات وقولها للكابو">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <div class="seekwrap">
+            <input type="range" class="seek" min="0" max="1000" value="0" step="1" dir="ltr"
+                   aria-label="تقدّم المقطع 14.5">
+            <div class="times" dir="ltr"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="speeds" role="group" aria-label="سرعة التشغيل">
+          <span class="speeds-label">السرعة:</span>
+          <button type="button" class="speed" data-rate="0.75" dir="ltr">0.75×</button>
+          <button type="button" class="speed active" data-rate="1" dir="ltr">1×</button>
+          <button type="button" class="speed" data-rate="1.25" dir="ltr">1.25×</button>
+        </div>
+        <audio preload="metadata" src="audio/14-5.mp3"></audio>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <p class="big">اسمع، كرّر بصوت عالٍ، واشتغل بأمان.</p>
+    <p dir="ltr" lang="it">Piano piano… Capo, ho capito!</p>
+  </footer>
+</div>
+<script>
+(function(){
+  "use strict";
+  var tracks = Array.prototype.slice.call(document.querySelectorAll(".track"));
+  var globalRate = 1;
+
+  function fmt(s){
+    if(!isFinite(s) || s < 0) return "--:--";
+    s = Math.round(s);
+    return Math.floor(s/60) + ":" + ("0" + (s % 60)).slice(-2);
+  }
+
+  tracks.forEach(function(card){
+    var audio = card.querySelector("audio");
+    var playBtn = card.querySelector(".play");
+    var seek = card.querySelector(".seek");
+    var cur = card.querySelector(".cur");
+    var dur = card.querySelector(".dur");
+    var num = card.getAttribute("data-num");
+    var title = card.querySelector(".track-title").textContent;
+    var seeking = false;
+
+    function setFill(){
+      var p = (audio.duration && isFinite(audio.duration))
+        ? (audio.currentTime / audio.duration) * 100 : 0;
+      seek.style.setProperty("--fill", p + "%");
+      if(!seeking) seek.value = Math.round(p * 10);
+      cur.textContent = fmt(audio.currentTime);
+    }
+    audio.addEventListener("loadedmetadata", function(){
+      dur.textContent = fmt(audio.duration); setFill();
+    });
+    audio.addEventListener("durationchange", function(){
+      dur.textContent = fmt(audio.duration);
+    });
+    audio.addEventListener("timeupdate", setFill);
+    audio.addEventListener("play", function(){
+      tracks.forEach(function(other){
+        if(other !== card){
+          var a = other.querySelector("audio");
+          if(!a.paused) a.pause();
+        }
+      });
+      card.classList.add("playing");
+      playBtn.setAttribute("aria-label", "إيقاف المقطع " + num + ": " + title);
+    });
+    function stopped(){
+      card.classList.remove("playing");
+      playBtn.setAttribute("aria-label", "تشغيل المقطع " + num + ": " + title);
+    }
+    audio.addEventListener("pause", stopped);
+    audio.addEventListener("ended", function(){
+      stopped(); audio.currentTime = 0; setFill();
+    });
+    audio.addEventListener("error", function(){
+      dur.textContent = "--:--";
+    }, true);
+
+    playBtn.addEventListener("click", function(){
+      if(audio.paused){
+        audio.playbackRate = globalRate;
+        var p = audio.play();
+        if(p && p.catch) p.catch(function(){});
+      } else {
+        audio.pause();
+      }
+    });
+
+    seek.addEventListener("input", function(){
+      seeking = true;
+      seek.style.setProperty("--fill", (seek.value / 10) + "%");
+      if(audio.duration && isFinite(audio.duration)){
+        cur.textContent = fmt(audio.duration * seek.value / 1000);
+      }
+    });
+    seek.addEventListener("change", function(){
+      if(audio.duration && isFinite(audio.duration)){
+        audio.currentTime = audio.duration * seek.value / 1000;
+      }
+      seeking = false; setFill();
+    });
+
+    card.querySelectorAll(".speed").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        globalRate = parseFloat(btn.getAttribute("data-rate"));
+        document.querySelectorAll(".speed").forEach(function(b){
+          b.classList.toggle("active",
+            parseFloat(b.getAttribute("data-rate")) === globalRate);
+        });
+        tracks.forEach(function(c){ c.querySelector("audio").playbackRate = globalRate; });
+      });
+    });
+  });
+
+  /* ---- search by track number: 4.1 / 4-1 / ٤.١ / ٤٫١ ---- */
+  var input = document.getElementById("search");
+  var clearBtn = document.getElementById("clear");
+  var msg = document.getElementById("searchmsg");
+  var foundTimer = null;
+
+  function normalize(q){
+    return q.replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
+            .replace(/[۰-۹]/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); })
+            .replace(/[٫,،]/g, ".")
+            .replace(/[\s_\/-]+/g, ".")
+            .replace(/\.{2,}/g, ".")
+            .replace(/^\.|\.$/g, "");
+  }
+  function clearFound(){
+    tracks.forEach(function(c){ c.classList.remove("found"); });
+  }
+  function gotoCard(card){
+    clearFound();
+    card.classList.add("found");
+    card.scrollIntoView({behavior:"smooth", block:"center"});
+    if(foundTimer) clearTimeout(foundTimer);
+    foundTimer = setTimeout(clearFound, 6000);
+  }
+  function doSearch(scroll, forceUnit){
+    var raw = input.value.trim();
+    clearBtn.classList.toggle("show", raw.length > 0);
+    if(!raw){ msg.classList.remove("show"); clearFound(); return; }
+    var q = normalize(raw);
+    var m = q.match(/^(\d{1,2})\.(\d)$/);
+    if(m){
+      var card = document.getElementById("track-" + (+m[1]) + "-" + (+m[2]));
+      if(card){
+        msg.classList.remove("show");
+        if(scroll) gotoCard(card);
+        return;
+      }
+    }
+    var u = q.match(/^(\d{1,2})$/);
+    if(u && +u[1] >= 1 && +u[1] <= 14){
+      msg.classList.remove("show");
+      if(scroll && forceUnit){
+        var first = document.getElementById("track-" + (+u[1]) + "-1");
+        if(first) gotoCard(first);
+      }
+      return;
+    }
+    /* partial typing like "14." — wait for the rest, no error yet */
+    if(/^\d{1,2}\.$/.test(q) || /^\d$/.test(q)){
+      msg.classList.remove("show"); return;
+    }
+    msg.classList.add("show");
+  }
+  input.addEventListener("input", function(){ doSearch(true, false); });
+  input.addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ e.preventDefault(); doSearch(true, true); input.blur(); }
+  });
+  clearBtn.addEventListener("click", function(){
+    input.value = ""; doSearch(false); input.focus();
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  /* deep link: #4.1 or #4-1 */
+  if(location.hash){
+    var h = normalize(decodeURIComponent(location.hash.slice(1)));
+    var hm = h.match(/^(\d{1,2})\.(\d)$/);
+    if(hm){
+      var card = document.getElementById("track-" + (+hm[1]) + "-" + (+hm[2]));
+      if(card) setTimeout(function(){ gotoCard(card); }, 60);
+    }
+  }
+})();
+</script>
+</body>
+</html>
